@@ -1,4 +1,4 @@
-function SummaryCard({ title, value, icon=null, isHighlighted = false }) {
+function SummaryCard({ title, value, icon = null, isHighlighted = false }) {
   return (
     <article
       className={`rounded-xl border-2 bg-background p-4 text-foreground ${

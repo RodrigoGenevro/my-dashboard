@@ -4,12 +4,16 @@ import { Link } from 'react-router-dom';
 const inputClass =
   'mt-1 w-full rounded-lg border bg-background px-3 py-2 focus:border-primary focus:outline-none';
 
-function ItemForm({ onSave }) {
-  const [title, setTitle] = useState('');
-  const [genre, setGenre] = useState('');
-  const [year, setYear] = useState('');
-  const [isWatched, setIsWatched] = useState(false);
-  const [isFavorite, setIsFavorite] = useState(false);
+function ItemForm({ onSave, initialValues, submitLabel = 'Salvar' }) {
+  const [title, setTitle] = useState(initialValues?.title ?? '');
+  const [genre, setGenre] = useState(initialValues?.genre ?? '');
+  const [year, setYear] = useState(
+    initialValues ? String(initialValues.year) : '',
+  );
+  const [isWatched, setIsWatched] = useState(initialValues?.isWatched ?? false);
+  const [isFavorite, setIsFavorite] = useState(
+    initialValues?.isFavorite ?? false,
+  );
 
   const [errors, setErrors] = useState(
     /** @type {{ title?: string, genre?: string, year?: string }} */ ({}),
@@ -52,7 +56,7 @@ function ItemForm({ onSave }) {
       year: Number(year),
       isWatched,
       isFavorite,
-      inMyList: true,
+      inMyList: initialValues?.inMyList ?? true,
     });
   }
 
@@ -156,7 +160,7 @@ function ItemForm({ onSave }) {
           type="submit"
           className="rounded-lg bg-primary px-4 py-2 font-bold text-background hover:opacity-90"
         >
-          Salvar
+          {submitLabel}
         </button>
 
         <Link to="/lista" className="text-muted hover:text-primary">

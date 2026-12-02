@@ -6,6 +6,7 @@ import Menu from './components/Menu.jsx';
 import DashboardPage from './pages/DashboardPage.jsx';
 import LibraryPage from './pages/LibraryPage.jsx';
 import NewItemPage from './pages/NewItemPage.jsx';
+import EditItemPage from './pages/EditItemPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
 
 function App() {
@@ -20,6 +21,7 @@ function App() {
           <Route path="/" element={<DashboardPage />} />
           <Route path="/lista" element={<LibraryPage />} />
           <Route path="/novo" element={<NewItemPage />} />
+          <Route path="/editar/:id" element={<EditItemPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>

@@ -38,6 +38,20 @@ function MoviesProvider({ children }) {
     setMovies((currentMovies) => [...currentMovies, newMovie]);
   }
 
+  function updateMovie(id, changes) {
+    setMovies((currentMovies) =>
+      currentMovies.map((movie) =>
+        movie.id === id ? { ...movie, ...changes } : movie,
+      ),
+    );
+  }
+
+  function deleteMovie(id) {
+    setMovies((currentMovies) =>
+      currentMovies.filter((movie) => movie.id !== id),
+    );
+  }
+
   // Restaura a lista original de filmes
   function resetMovies() {
     setMovies([...initialMovies]);
@@ -48,6 +62,8 @@ function MoviesProvider({ children }) {
       value={{
         movies,
         addMovie,
+        updateMovie,
+        deleteMovie,
         resetMovies,
       }}
     >

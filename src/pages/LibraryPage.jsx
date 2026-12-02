@@ -5,7 +5,7 @@ import ListItem from '../components/ListItem.jsx';
 import { useMovies } from '../context/MoviesContext.js';
 
 function LibraryPage() {
-  const { movies, resetMovies } = useMovies();
+  const { movies, deleteMovie, resetMovies } = useMovies();
 
   const [statusFilter, setStatusFilter] = useState('all');
   const [search, setSearch] = useState('');
@@ -88,6 +88,12 @@ function LibraryPage() {
       setCatalogPage(1);
     } else {
       setMyListPage(1);
+    }
+  }
+
+  function handleDelete(movie) {
+    if (window.confirm(`Excluir "${movie.title}"? Essa ação não tem volta.`)) {
+      deleteMovie(movie.id);
     }
   }
 
@@ -204,11 +210,13 @@ function LibraryPage() {
             {currentMovies.map((movie) => (
               <ListItem
                 key={movie.id}
+                id={movie.id}
                 title={movie.title}
                 year={movie.year}
                 genre={movie.genre}
                 isWatched={movie.isWatched}
                 isFavorite={movie.isFavorite}
+                onDelete={() => handleDelete(movie)}
               />
             ))}
           </ul>

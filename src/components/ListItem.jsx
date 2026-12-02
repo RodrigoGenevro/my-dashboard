@@ -1,8 +1,10 @@
+import { Link } from 'react-router-dom';
+
 import StatusBadge from './StatusBadge.jsx';
 
-function ListItem({ title, year, genre, isWatched, isFavorite }) {
+function ListItem({ id, title, year, genre, isWatched, isFavorite, onDelete }) {
   return (
-    <li className="flex items-center justify-between gap-3 border-b border-border py-3">
+    <li className="flex flex-wrap items-start justify-between gap-3 border-b border-border py-3 sm:flex-nowrap sm:items-center">
       <div className="min-w-0">
         <p className="font-bold">{title}</p>
         <p className="text-sm text-muted">
@@ -10,7 +12,7 @@ function ListItem({ title, year, genre, isWatched, isFavorite }) {
         </p>
       </div>
 
-      <div className="flex shrink-0 items-center gap-2">
+      <div className="flex shrink-0 flex-wrap items-center justify-end gap-2">
         <div className="flex w-28 justify-center">
           <StatusBadge
             label={isWatched ? 'Assistido' : 'Não assistido'}
@@ -25,6 +27,26 @@ function ListItem({ title, year, genre, isWatched, isFavorite }) {
             </span>
           )}
         </div>
+
+        {onDelete && (
+          <div className="flex items-center gap-2 border-l border-border pl-2">
+            <Link
+              to={`/editar/${id}`}
+              aria-label={`Editar ${title}`}
+              className="text-sm font-bold text-primary hover:underline"
+            >
+              Editar
+            </Link>
+            <button
+              type="button"
+              onClick={onDelete}
+              aria-label={`Excluir ${title}`}
+              className="text-sm font-bold text-danger hover:underline"
+            >
+              Excluir
+            </button>
+          </div>
+        )}
       </div>
     </li>
   );
