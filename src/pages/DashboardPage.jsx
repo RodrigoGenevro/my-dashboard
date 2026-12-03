@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 
 import ApiPanel from '../components/ApiPanel.jsx';
+import MinutesChart from '../components/MinutesChart.jsx';
 import SummaryCard from '../components/SummaryCard.jsx';
 import Panel from '../components/Panel.jsx';
 import InfoRow from '../components/InfoRow.jsx';
@@ -130,6 +131,7 @@ function DashboardPage() {
                 key={movie.id}
                 title={movie.title}
                 year={movie.year}
+                minutes={movie.minutes}
                 genre={movie.genre}
                 isWatched={movie.isWatched}
                 isFavorite={movie.isFavorite}
@@ -154,6 +156,14 @@ function DashboardPage() {
           <InfoRow label="Filmes para assistir" value={unwatchedCount} />
           <InfoRow label="Filmes favoritos" value={favoritesCount} />
         </div>
+      </Panel>
+
+      <Panel
+        id="minutes-chart"
+        title="Minutos por filme"
+        className="md:col-span-2 xl:col-start-2"
+      >
+        <MinutesChart items={movies} />
       </Panel>
 
       <ApiPanel />

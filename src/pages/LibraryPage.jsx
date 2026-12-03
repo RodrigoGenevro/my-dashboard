@@ -176,7 +176,7 @@ function LibraryPage() {
           value={search}
           onChange={handleSearch}
           placeholder="Pesquisar por filme ou gênero..."
-          className="w-full rounded-lg border border-border bg-surface px-4 py-3 text-sm outline-none focus:border-primary"
+          className="w-full rounded-lg border border-border bg-surface px-4 py-3 text-sm focus:border-primary"
         />
       </div>
 
@@ -213,6 +213,7 @@ function LibraryPage() {
                 id={movie.id}
                 title={movie.title}
                 year={movie.year}
+                minutes={movie.minutes}
                 genre={movie.genre}
                 isWatched={movie.isWatched}
                 isFavorite={movie.isFavorite}

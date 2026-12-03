@@ -5,6 +5,20 @@ import { initialMovies } from '../data/movies.js';
 
 // Identificador usado para armazenar os filmes no navegador
 const STORAGE_KEY = 'my-dashboard:movies';
+const initialMinutesById = new Map(
+  initialMovies.map((movie) => [movie.id, movie.minutes]),
+);
+
+function addMissingMinutes(movie) {
+  if (Number.isInteger(movie?.minutes) && movie.minutes >= 0) {
+    return movie;
+  }
+
+  return {
+    ...movie,
+    minutes: initialMinutesById.get(movie?.id) ?? 0,
+  };
+}
 
 // Recupera os filmes salvos no navegador
 function getInitialMovies() {
@@ -15,7 +29,7 @@ function getInitialMovies() {
       const parsedMovies = JSON.parse(savedMovies);
 
       if (Array.isArray(parsedMovies)) {
-        return parsedMovies;
+        return parsedMovies.map(addMissingMinutes);
       }
     }
   } catch (error) {

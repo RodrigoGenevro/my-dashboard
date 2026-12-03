@@ -2,13 +2,22 @@ import { Link } from 'react-router-dom';
 
 import StatusBadge from './StatusBadge.jsx';
 
-function ListItem({ id, title, year, genre, isWatched, isFavorite, onDelete }) {
+function ListItem({
+  id,
+  title,
+  year,
+  minutes,
+  genre,
+  isWatched,
+  isFavorite,
+  onDelete,
+}) {
   return (
     <li className="flex flex-wrap items-start justify-between gap-3 border-b border-border py-3 sm:flex-nowrap sm:items-center">
       <div className="min-w-0">
         <p className="font-bold">{title}</p>
         <p className="text-sm text-muted">
-          {year} · {genre}
+          {year} · {minutes} min · {genre}
         </p>
       </div>
 
