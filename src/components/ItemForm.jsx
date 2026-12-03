@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 
 const inputClass =
-  'mt-1 w-full rounded-lg border bg-background px-3 py-2 focus:border-primary focus:outline-none';
+  'mt-1 w-full rounded-lg border bg-background px-3 py-2 focus:border-primary';
 
 function ItemForm({ onSave, initialValues, submitLabel = 'Salvar' }) {
   const [title, setTitle] = useState(initialValues?.title ?? '');
@@ -10,13 +10,17 @@ function ItemForm({ onSave, initialValues, submitLabel = 'Salvar' }) {
   const [year, setYear] = useState(
     initialValues ? String(initialValues.year) : '',
   );
+  const [minutes, setMinutes] = useState(
+    initialValues ? String(initialValues.minutes ?? '') : '',
+  );
   const [isWatched, setIsWatched] = useState(initialValues?.isWatched ?? false);
   const [isFavorite, setIsFavorite] = useState(
     initialValues?.isFavorite ?? false,
   );
+  const [inMyList, setInMyList] = useState(initialValues?.inMyList ?? true);
 
   const [errors, setErrors] = useState(
-    /** @type {{ title?: string, genre?: string, year?: string }} */ ({}),
+    /** @type {{ title?: string, genre?: string, year?: string, minutes?: string }} */ ({}),
   );
   function validate() {
     const newErrors = {};
@@ -39,6 +43,13 @@ function ItemForm({ onSave, initialValues, submitLabel = 'Salvar' }) {
       newErrors.year = 'Informe um ano inteiro válido e não negativo.';
     }
 
+    if (minutes === '') {
+      newErrors.minutes = 'Informe a duração do filme em minutos.';
+    } else if (!Number.isInteger(Number(minutes)) || Number(minutes) < 1) {
+      newErrors.minutes =
+        'Informe uma duração em minutos, em número inteiro maior que zero.';
+    }
+
     return newErrors;
   }
 
@@ -54,9 +65,10 @@ function ItemForm({ onSave, initialValues, submitLabel = 'Salvar' }) {
       title: title.trim(),
       genre: genre.trim(),
       year: Number(year),
+      minutes: Number(minutes),
       isWatched,
       isFavorite,
-      inMyList: initialValues?.inMyList ?? true,
+      inMyList,
     });
   }
 
@@ -153,6 +165,42 @@ function ItemForm({ onSave, initialValues, submitLabel = 'Salvar' }) {
         />
 
         <label htmlFor="movie-favorite">Marcar como favorito</label>
+      </div>
+
+      <div className="flex items-center gap-2">
+        <input
+          id="movie-in-list"
+          type="checkbox"
+          checked={inMyList}
+          onChange={(event) => setInMyList(event.target.checked)}
+          className="size-5 accent-primary"
+        />
+
+        <label htmlFor="movie-in-list">Adicionar à minha lista</label>
+      </div>
+
+      <div>
+        <label htmlFor="movie-minutes" className="font-bold">
+          Duração (minutos)
+        </label>
+
+        <input
+          id="movie-minutes"
+          type="number"
+          min="1"
+          step="1"
+          value={minutes}
+          onChange={(event) => setMinutes(event.target.value)}
+          aria-invalid={Boolean(errors.minutes)}
+          aria-describedby={errors.minutes ? 'movie-minutes-error' : undefined}
+          className={`${inputClass} ${errors.minutes ? 'border-danger' : 'border-border'}`}
+        />
+
+        {errors.minutes && (
+          <p id="movie-minutes-error" className="mt-1 text-sm text-danger">
+            {errors.minutes}
+          </p>
+        )}
       </div>
 
       <div className="flex flex-wrap items-center gap-4">
