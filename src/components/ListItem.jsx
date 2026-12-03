@@ -22,7 +22,7 @@ function ListItem({
       </div>
 
       <div className="flex shrink-0 flex-wrap items-center justify-end gap-2">
-        <div className="flex w-24 justify-center">
+        <div className="flex w-28 justify-center">
           <StatusBadge
             label={isWatched ? 'Assistido' : 'Não assistido'}
             isActive={isWatched}

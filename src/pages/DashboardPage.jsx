@@ -8,9 +8,43 @@ import DetailsToggle from '../components/DetailsToggle.jsx';
 import ListItem from '../components/ListItem.jsx';
 import { useMovies } from '../context/MoviesContext.js';
 
+function formatDuration(minutes) {
+  const hours = Math.floor(minutes / 60);
+  const remainingMinutes = minutes % 60;
+
+  if (hours === 0) {
+    return `${minutes} min`;
+  }
+
+  if (remainingMinutes === 0) {
+    return `${hours} h`;
+  }
+
+  return `${hours} h ${remainingMinutes} min`;
+}
+
 function DashboardPage() {
   const { movies } = useMovies();
   const totalMovies = movies.length;
+
+  const runtimeStats = movies.reduce(
+    (stats, movie) => ({
+      total: stats.total + movie.minutes,
+      longest:
+        stats.longest === null
+          ? movie.minutes
+          : Math.max(stats.longest, movie.minutes),
+      shortest:
+        stats.shortest === null
+          ? movie.minutes
+          : Math.min(stats.shortest, movie.minutes),
+    }),
+    { total: 0, longest: null, shortest: null },
+  );
+
+  const averageRuntime = totalMovies
+    ? Math.round(runtimeStats.total / totalMovies)
+    : 0;
 
   const watchedCount = movies.filter((movie) => movie.isWatched).length;
 
@@ -148,12 +182,30 @@ function DashboardPage() {
 
       {/* Estatísticas */}
       <Panel id="chart" title="Estatísticas" className="xl:min-h-80">
-        <div className="flex flex-col gap-3">
-          <InfoRow label="Total de filmes" value={totalMovies} />
-          <InfoRow label="Filmes assistidos" value={watchedCount} />
-          <InfoRow label="Filmes para assistir" value={unwatchedCount} />
-          <InfoRow label="Filmes favoritos" value={favoritesCount} />
-        </div>
+        {totalMovies === 0 ? (
+          <p className="text-muted">
+            Cadastre filmes para ver as estatísticas.
+          </p>
+        ) : (
+          <div className="flex flex-col gap-3">
+            <InfoRow
+              label="Duração total"
+              value={formatDuration(runtimeStats.total)}
+            />
+            <InfoRow
+              label="Média por filme"
+              value={formatDuration(averageRuntime)}
+            />
+            <InfoRow
+              label="Maior duração"
+              value={formatDuration(runtimeStats.longest)}
+            />
+            <InfoRow
+              label="Menor duração"
+              value={formatDuration(runtimeStats.shortest)}
+            />
+          </div>
+        )}
       </Panel>
     </>
   );

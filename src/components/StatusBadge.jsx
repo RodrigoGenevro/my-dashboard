@@ -11,7 +11,7 @@ function StatusBadge({ label, isActive = false, variant = 'default' }) {
 
   return (
     <span
-      className={`rounded-full border px-3 py-1 text-xs font-bold ${colorClass}`}
+      className={`whitespace-nowrap rounded-full border px-3 py-1 text-xs font-bold ${colorClass}`}
     >
       {label}
     </span>

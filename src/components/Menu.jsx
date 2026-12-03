@@ -52,8 +52,8 @@ function Menu() {
           </NavLink>
         </li>
         <li>
-          <NavLink to="/minutos" onClick={closeMenu} className={linkClass}>
-            Minutos por filme
+          <NavLink to="/novo" onClick={closeMenu} className={linkClass}>
+            Novo filme
           </NavLink>
         </li>
         <li>
@@ -62,8 +62,8 @@ function Menu() {
           </NavLink>
         </li>
         <li>
-          <NavLink to="/novo" onClick={closeMenu} className={linkClass}>
-            Novo filme
+          <NavLink to="/minutos" onClick={closeMenu} className={linkClass}>
+            Minutos por filme
           </NavLink>
         </li>
       </ul>
