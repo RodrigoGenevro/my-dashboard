@@ -88,9 +88,9 @@ function ApiPanel() {
                 <img
                   src={film.image}
                   alt=""
-                  width="96"
-                  height="64"
-                  className="rounded-md object-cover"
+                  width="64"
+                  height="96"
+                  className="h-24 w-16 shrink-0 rounded-md object-cover"
                 />
               )}
               <div>

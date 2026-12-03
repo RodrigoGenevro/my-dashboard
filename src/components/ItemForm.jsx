@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 
 const inputClass =
-  'mt-1 w-full rounded-lg border bg-background px-3 py-2 focus:border-primary';
+  'mt-1 min-h-11 w-full rounded-lg border bg-background px-3 py-2 focus:border-primary';
 
 function ItemForm({ onSave, initialValues, submitLabel = 'Salvar' }) {
   const [title, setTitle] = useState(initialValues?.title ?? '');
@@ -206,12 +206,15 @@ function ItemForm({ onSave, initialValues, submitLabel = 'Salvar' }) {
       <div className="flex flex-wrap items-center gap-4">
         <button
           type="submit"
-          className="rounded-lg bg-primary px-4 py-2 font-bold text-background hover:opacity-90"
+          className="inline-flex min-h-11 items-center rounded-lg bg-primary px-4 py-2 font-bold text-background hover:opacity-90"
         >
           {submitLabel}
         </button>
 
-        <Link to="/lista" className="text-muted hover:text-primary">
+        <Link
+          to="/lista"
+          className="inline-flex min-h-11 items-center rounded-lg px-2 text-muted hover:text-primary"
+        >
           Cancelar
         </Link>
       </div>

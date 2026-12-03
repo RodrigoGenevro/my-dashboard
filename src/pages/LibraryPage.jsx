@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 
 import Panel from '../components/Panel.jsx';
 import ListItem from '../components/ListItem.jsx';
@@ -20,7 +21,7 @@ function LibraryPage() {
     { id: 'all', label: 'Todos' },
     { id: 'unwatched', label: 'Para assistir' },
     { id: 'watched', label: 'Assistidos' },
-    { id: 'favorites', label: '⭐ Favoritos' },
+    { id: 'favorites', label: 'Favoritos', icon: '⭐' },
   ];
 
   // Pesquisa e filtros
@@ -47,6 +48,7 @@ function LibraryPage() {
   });
 
   // Minha lista
+  const myListMovies = movies.filter((movie) => movie.inMyList);
   const myMovies = catalogMovies.filter((movie) => movie.inMyList);
 
   // Paginação do catálogo
@@ -143,25 +145,27 @@ function LibraryPage() {
       {/* Navegação entre catálogo e minha lista */}
       <div className="flex flex-wrap gap-2 border-b border-border pb-4">
         <button
+          type="button"
           onClick={() => handleActiveList('catalog')}
-          className={`rounded-lg px-4 py-2 text-sm font-semibold transition ${
+          className={`min-h-11 rounded-lg px-4 py-2 text-sm font-semibold transition ${
             activeList === 'catalog'
-              ? 'bg-primary text-background'
+              ? 'bg-primary text-background hover:opacity-90'
               : 'border border-border text-muted hover:text-foreground'
           }`}
         >
-          🎬 Catálogo de filmes
+          <span aria-hidden="true">🎬</span> Catálogo de filmes
         </button>
 
         <button
+          type="button"
           onClick={() => handleActiveList('myList')}
-          className={`rounded-lg px-4 py-2 text-sm font-semibold transition ${
+          className={`min-h-11 rounded-lg px-4 py-2 text-sm font-semibold transition ${
             activeList === 'myList'
-              ? 'bg-primary text-background'
+              ? 'bg-primary text-background hover:opacity-90'
               : 'border border-border text-muted hover:text-foreground'
           }`}
         >
-          🍿 Minha lista
+          <span aria-hidden="true">🍿</span> Minha lista
         </button>
       </div>
 
@@ -188,12 +192,13 @@ function LibraryPage() {
             type="button"
             onClick={() => handleFilter(filter.id)}
             aria-pressed={statusFilter === filter.id}
-            className={`rounded-lg px-3 py-2 text-sm transition ${
+            className={`min-h-11 rounded-lg px-3 py-2 text-sm transition ${
               statusFilter === filter.id
-                ? 'bg-primary text-background'
+                ? 'bg-primary text-background hover:opacity-90'
                 : 'border border-border text-muted hover:text-foreground'
             }`}
           >
+            {filter.icon && <span aria-hidden="true">{filter.icon} </span>}
             {filter.label}
           </button>
         ))}
@@ -221,9 +226,19 @@ function LibraryPage() {
               />
             ))}
           </ul>
+        ) : (activeList === 'catalog' && movies.length === 0) ||
+          (activeList === 'myList' && myListMovies.length === 0) ? (
+          <p className="py-8 text-center text-sm text-muted">
+            {activeList === 'myList'
+              ? 'Sua lista está vazia. '
+              : 'Seu catálogo está vazio. '}
+            <Link to="/novo" className="font-bold text-primary hover:underline">
+              Cadastrar o primeiro filme
+            </Link>
+          </p>
         ) : (
           <p className="py-8 text-center text-sm text-muted">
-            Nenhum filme encontrado.
+            Nenhum filme encontrado com essa busca.
           </p>
         )}
       </div>
@@ -241,7 +256,7 @@ function LibraryPage() {
             <button
               onClick={() => changePage(currentPage - 1)}
               disabled={currentPage === 1}
-              className="rounded-lg border border-border px-3 py-2 text-sm disabled:cursor-not-allowed disabled:opacity-40"
+              className="min-h-11 rounded-lg border border-border px-3 py-2 text-sm transition hover:border-primary hover:text-primary disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-border disabled:hover:text-foreground"
             >
               Anterior
             </button>
@@ -249,7 +264,7 @@ function LibraryPage() {
             <button
               onClick={() => changePage(currentPage + 1)}
               disabled={currentPage === totalPages}
-              className="rounded-lg border border-border px-3 py-2 text-sm disabled:cursor-not-allowed disabled:opacity-40"
+              className="min-h-11 rounded-lg border border-border px-3 py-2 text-sm transition hover:border-primary hover:text-primary disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-border disabled:hover:text-foreground"
             >
               Próxima
             </button>
@@ -262,7 +277,7 @@ function LibraryPage() {
         <button
           type="button"
           onClick={handleResetMovies}
-          className="rounded-lg border border-danger px-4 py-2 text-sm font-semibold text-danger transition hover:bg-danger hover:text-background"
+          className="min-h-11 rounded-lg border border-danger px-4 py-2 text-sm font-semibold text-danger transition hover:bg-danger hover:text-background"
         >
           Restaurar filmes originais
         </button>

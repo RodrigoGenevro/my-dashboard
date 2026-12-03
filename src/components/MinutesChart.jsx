@@ -14,7 +14,7 @@ function MinutesChart({ items }) {
         return (
           <li key={movie.id}>
             <div className="flex justify-between gap-2 text-sm">
-              <span className="truncate">{movie.title}</span>
+              <span className="min-w-0 flex-1 truncate">{movie.title}</span>
               <span className="shrink-0 font-bold">{movie.minutes} min</span>
             </div>
             <div

@@ -22,7 +22,7 @@ function ListItem({
       </div>
 
       <div className="flex shrink-0 flex-wrap items-center justify-end gap-2">
-        <div className="flex w-28 justify-center">
+        <div className="flex w-24 justify-center">
           <StatusBadge
             label={isWatched ? 'Assistido' : 'Não assistido'}
             isActive={isWatched}
@@ -38,11 +38,11 @@ function ListItem({
         </div>
 
         {onDelete && (
-          <div className="flex items-center gap-2 border-l border-border pl-2">
+          <div className="flex items-center gap-1 border-l border-border pl-2">
             <Link
               to={`/editar/${id}`}
               aria-label={`Editar ${title}`}
-              className="text-sm font-bold text-primary hover:underline"
+              className="inline-flex min-h-11 items-center rounded-lg px-2 text-sm font-bold text-primary hover:underline"
             >
               Editar
             </Link>
@@ -50,7 +50,7 @@ function ListItem({
               type="button"
               onClick={onDelete}
               aria-label={`Excluir ${title}`}
-              className="text-sm font-bold text-danger hover:underline"
+              className="inline-flex min-h-11 items-center rounded-lg px-2 text-sm font-bold text-danger hover:underline"
             >
               Excluir
             </button>

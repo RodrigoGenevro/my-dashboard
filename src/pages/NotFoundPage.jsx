@@ -14,7 +14,7 @@ function NotFoundPage() {
       </p>
       <Link
         to="/"
-        className="mt-4 inline-block font-bold text-primary hover:underline"
+        className="mt-4 inline-flex min-h-11 items-center rounded-lg px-2 font-bold text-primary hover:underline"
       >
         Voltar ao painel
       </Link>

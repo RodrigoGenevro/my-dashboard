@@ -12,7 +12,7 @@ function DetailsToggle({ children }) {
         type="button"
         onClick={toggleDetails}
         aria-expanded={isOpen}
-        className="rounded-lg border border-border px-3 py-2
+        className="min-h-11 rounded-lg border border-border px-3 py-2
           text-sm font-bold hover:border-primary hover:text-primary"
       >
         {isOpen ? 'Ocultar detalhes' : 'Ver detalhes'}
