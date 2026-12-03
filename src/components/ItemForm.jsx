@@ -14,6 +14,7 @@ function ItemForm({ onSave, initialValues, submitLabel = 'Salvar' }) {
   const [isFavorite, setIsFavorite] = useState(
     initialValues?.isFavorite ?? false,
   );
+  const [inMyList, setInMyList] = useState(initialValues?.inMyList ?? true);
 
   const [errors, setErrors] = useState(
     /** @type {{ title?: string, genre?: string, year?: string }} */ ({}),
@@ -56,7 +57,7 @@ function ItemForm({ onSave, initialValues, submitLabel = 'Salvar' }) {
       year: Number(year),
       isWatched,
       isFavorite,
-      inMyList: initialValues?.inMyList ?? true,
+      inMyList,
     });
   }
 
@@ -153,6 +154,18 @@ function ItemForm({ onSave, initialValues, submitLabel = 'Salvar' }) {
         />
 
         <label htmlFor="movie-favorite">Marcar como favorito</label>
+      </div>
+
+      <div className="flex items-center gap-2">
+        <input
+          id="movie-in-list"
+          type="checkbox"
+          checked={inMyList}
+          onChange={(event) => setInMyList(event.target.checked)}
+          className="size-5 accent-primary"
+        />
+
+        <label htmlFor="movie-in-list">Adicionar à minha lista</label>
       </div>
 
       <div className="flex flex-wrap items-center gap-4">

@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 
+import ApiPanel from '../components/ApiPanel.jsx';
 import SummaryCard from '../components/SummaryCard.jsx';
 import Panel from '../components/Panel.jsx';
 import InfoRow from '../components/InfoRow.jsx';
@@ -154,6 +155,8 @@ function DashboardPage() {
           <InfoRow label="Filmes favoritos" value={favoritesCount} />
         </div>
       </Panel>
+
+      <ApiPanel />
     </>
   );
 }
