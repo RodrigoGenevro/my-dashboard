@@ -1,7 +1,5 @@
 import { Link } from 'react-router-dom';
 
-import ApiPanel from '../components/ApiPanel.jsx';
-import MinutesChart from '../components/MinutesChart.jsx';
 import SummaryCard from '../components/SummaryCard.jsx';
 import Panel from '../components/Panel.jsx';
 import InfoRow from '../components/InfoRow.jsx';
@@ -86,7 +84,7 @@ function DashboardPage() {
               )}
 
               {featuredMovie.isFavorite && (
-                <span title="Favorito" aria-label="Favorito">
+                <span role="img" aria-label="Favorito">
                   ⭐
                 </span>
               )}
@@ -142,7 +140,7 @@ function DashboardPage() {
 
         <Link
           to="/lista"
-          className="mt-4 inline-block font-bold text-primary hover:underline"
+          className="mt-4 inline-flex min-h-11 items-center rounded-lg px-2 font-bold text-primary hover:underline"
         >
           Ver todos os {movies.length} filmes →
         </Link>
@@ -157,16 +155,6 @@ function DashboardPage() {
           <InfoRow label="Filmes favoritos" value={favoritesCount} />
         </div>
       </Panel>
-
-      <Panel
-        id="minutes-chart"
-        title="Minutos por filme"
-        className="md:col-span-2 xl:col-start-2"
-      >
-        <MinutesChart items={movies} />
-      </Panel>
-
-      <ApiPanel />
     </>
   );
 }

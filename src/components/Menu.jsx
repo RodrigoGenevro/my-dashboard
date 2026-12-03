@@ -3,8 +3,8 @@ import { NavLink } from 'react-router-dom';
 
 function linkClass({ isActive }) {
   return isActive
-    ? 'block rounded-lg bg-primary px-3 py-2 font-bold text-background'
-    : 'block rounded-lg px-3 py-2 hover:bg-background hover:text-primary';
+    ? 'flex min-h-11 items-center rounded-lg bg-primary px-3 py-2 font-bold text-background hover:opacity-90'
+    : 'flex min-h-11 items-center rounded-lg px-3 py-2 hover:bg-background hover:text-primary';
 }
 
 function Menu() {
@@ -30,7 +30,7 @@ function Menu() {
         onClick={toggleMenu}
         aria-expanded={isOpen}
         aria-controls="menu-links"
-        className="flex w-full items-center justify-between rounded-lg border border-border
+        className="flex min-h-11 w-full items-center justify-between rounded-lg border border-border
           px-3 py-2 font-bold hover:border-primary xl:hidden"
       >
         Menu
@@ -49,6 +49,16 @@ function Menu() {
         <li>
           <NavLink to="/lista" onClick={closeMenu} className={linkClass}>
             Meus filmes
+          </NavLink>
+        </li>
+        <li>
+          <NavLink to="/minutos" onClick={closeMenu} className={linkClass}>
+            Minutos por filme
+          </NavLink>
+        </li>
+        <li>
+          <NavLink to="/ghibli" onClick={closeMenu} className={linkClass}>
+            Filmes do Studio Ghibli
           </NavLink>
         </li>
         <li>

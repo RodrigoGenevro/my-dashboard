@@ -3,7 +3,9 @@ import { Route, Routes } from 'react-router-dom';
 import Footer from './components/Footer.jsx';
 import Header from './components/Header.jsx';
 import Menu from './components/Menu.jsx';
+import ApiPanel from './components/ApiPanel.jsx';
 import DashboardPage from './pages/DashboardPage.jsx';
+import MinutesPage from './pages/MinutesPage.jsx';
 import LibraryPage from './pages/LibraryPage.jsx';
 import NewItemPage from './pages/NewItemPage.jsx';
 import EditItemPage from './pages/EditItemPage.jsx';
@@ -29,6 +31,8 @@ function App() {
         <Routes>
           <Route path="/" element={<DashboardPage />} />
           <Route path="/lista" element={<LibraryPage />} />
+          <Route path="/minutos" element={<MinutesPage />} />
+          <Route path="/ghibli" element={<ApiPanel />} />
           <Route path="/novo" element={<NewItemPage />} />
           <Route path="/editar/:id" element={<EditItemPage />} />
           <Route path="*" element={<NotFoundPage />} />
