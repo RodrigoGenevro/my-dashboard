@@ -12,9 +12,18 @@ import NotFoundPage from './pages/NotFoundPage.jsx';
 function App() {
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
+      <a
+        href="#content"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-10 focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:font-bold focus:text-background"
+      >
+        Pular para o conteúdo
+      </a>
       <Header />
 
-      <main className="grid flex-1 grid-cols-1 content-start gap-4 p-4 md:grid-cols-2 md:gap-6 md:p-6 xl:grid-cols-[15rem_1fr_1fr] xl:p-8">
+      <main
+        id="content"
+        className="grid flex-1 grid-cols-1 content-start gap-4 p-4 md:grid-cols-2 md:gap-6 md:p-6 xl:grid-cols-[15rem_1fr_1fr] xl:p-8"
+      >
         <Menu />
 
         <Routes>
