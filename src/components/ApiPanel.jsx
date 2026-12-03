@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 
 import Panel from './Panel.jsx';
 
-const API_URL = 'https://ghibliapi.vercel.app/films';
+const API_URL = import.meta.env.VITE_API_URL;
 
 function ApiPanel() {
   const [films, setFilms] = useState([]);
@@ -14,6 +14,10 @@ function ApiPanel() {
 
     async function loadFilms() {
       try {
+        if (!API_URL) {
+          throw new Error('VITE_API_URL não está configurada');
+        }
+
         const response = await fetch(API_URL, { signal: controller.signal });
 
         if (!response.ok) {
