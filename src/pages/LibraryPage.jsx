@@ -5,11 +5,36 @@ import Panel from '../components/Panel.jsx';
 import ListItem from '../components/ListItem.jsx';
 import { useMovies } from '../context/MoviesContext.js';
 
+function sortMovies(movies, sortOrder) {
+  if (sortOrder === 'original') {
+    return movies;
+  }
+
+  return [...movies].sort((first, second) => {
+    let comparison = 0;
+
+    if (sortOrder === 'title') {
+      comparison = first.title.localeCompare(second.title, 'pt-BR');
+    } else if (sortOrder === 'year-newest') {
+      comparison = second.year - first.year;
+    } else if (sortOrder === 'year-oldest') {
+      comparison = first.year - second.year;
+    } else if (sortOrder === 'duration-longest') {
+      comparison = second.minutes - first.minutes;
+    } else if (sortOrder === 'duration-shortest') {
+      comparison = first.minutes - second.minutes;
+    }
+
+    return comparison || first.title.localeCompare(second.title, 'pt-BR');
+  });
+}
+
 function LibraryPage() {
-  const { movies, deleteMovie, resetMovies } = useMovies();
+  const { movies, deleteMovie, resetMovies, updateMovie } = useMovies();
 
   const [statusFilter, setStatusFilter] = useState('all');
   const [search, setSearch] = useState('');
+  const [sortOrder, setSortOrder] = useState('original');
   const [activeList, setActiveList] = useState('catalog');
 
   const [catalogPage, setCatalogPage] = useState(1);
@@ -47,16 +72,20 @@ function LibraryPage() {
     return matchesSearch;
   });
 
+  const sortedCatalogMovies = sortMovies(catalogMovies, sortOrder);
+
   // Minha lista
   const myListMovies = movies.filter((movie) => movie.inMyList);
-  const myMovies = catalogMovies.filter((movie) => movie.inMyList);
+  const myMovies = sortedCatalogMovies.filter((movie) => movie.inMyList);
 
   // Paginação do catálogo
-  const catalogTotalPages = Math.ceil(catalogMovies.length / moviesPerPage);
+  const catalogTotalPages = Math.ceil(
+    sortedCatalogMovies.length / moviesPerPage,
+  );
 
   const catalogStart = (catalogPage - 1) * moviesPerPage;
 
-  const visibleCatalogMovies = catalogMovies.slice(
+  const visibleCatalogMovies = sortedCatalogMovies.slice(
     catalogStart,
     catalogStart + moviesPerPage,
   );
@@ -83,6 +112,12 @@ function LibraryPage() {
     setMyListPage(1);
   }
 
+  function handleSort(event) {
+    setSortOrder(event.target.value);
+    setCatalogPage(1);
+    setMyListPage(1);
+  }
+
   function handleActiveList(list) {
     setActiveList(list);
 
@@ -91,6 +126,12 @@ function LibraryPage() {
     } else {
       setMyListPage(1);
     }
+  }
+
+  function handleToggleWatched(movie) {
+    updateMovie(movie.id, { isWatched: !movie.isWatched });
+    setCatalogPage(1);
+    setMyListPage(1);
   }
 
   function handleDelete(movie) {
@@ -112,6 +153,7 @@ function LibraryPage() {
     // Reseta os filtros e a paginação
     setStatusFilter('all');
     setSearch('');
+    setSortOrder('original');
     setActiveList('catalog');
     setCatalogPage(1);
     setMyListPage(1);
@@ -170,18 +212,41 @@ function LibraryPage() {
       </div>
 
       {/* Campo de pesquisa */}
-      <div className="py-4">
-        <label htmlFor="movie-search" className="sr-only">
-          Buscar filmes por nome ou gênero
-        </label>
-        <input
-          id="movie-search"
-          type="text"
-          value={search}
-          onChange={handleSearch}
-          placeholder="Pesquisar por filme ou gênero..."
-          className="w-full rounded-lg border border-border bg-surface px-4 py-3 text-sm focus:border-primary"
-        />
+      <div className="grid gap-3 py-4 sm:grid-cols-[minmax(0,1fr)_220px] sm:items-end">
+        <div>
+          <label htmlFor="movie-search" className="sr-only">
+            Buscar filmes por nome ou gênero
+          </label>
+          <input
+            id="movie-search"
+            type="text"
+            value={search}
+            onChange={handleSearch}
+            placeholder="Pesquisar por filme ou gênero..."
+            className="min-h-11 w-full rounded-lg border border-border bg-surface px-4 py-3 text-sm focus:border-primary"
+          />
+        </div>
+        <div>
+          <label
+            htmlFor="movie-sort"
+            className="block text-sm font-semibold text-muted"
+          >
+            Ordenar por
+          </label>
+          <select
+            id="movie-sort"
+            value={sortOrder}
+            onChange={handleSort}
+            className="mt-1 min-h-11 w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm focus:border-primary"
+          >
+            <option value="original">Ordem original</option>
+            <option value="title">Título (A–Z)</option>
+            <option value="year-newest">Ano (mais recente)</option>
+            <option value="year-oldest">Ano (mais antigo)</option>
+            <option value="duration-longest">Duração (maior)</option>
+            <option value="duration-shortest">Duração (menor)</option>
+          </select>
+        </div>
       </div>
 
       {/* Filtros */}
@@ -222,6 +287,7 @@ function LibraryPage() {
                 genre={movie.genre}
                 isWatched={movie.isWatched}
                 isFavorite={movie.isFavorite}
+                onToggleWatched={() => handleToggleWatched(movie)}
                 onDelete={() => handleDelete(movie)}
               />
             ))}

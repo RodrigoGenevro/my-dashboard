@@ -24,7 +24,7 @@ function formatDuration(minutes) {
 }
 
 function DashboardPage() {
-  const { movies } = useMovies();
+  const { movies, updateMovie } = useMovies();
   const totalMovies = movies.length;
 
   const runtimeStats = movies.reduce(
@@ -167,6 +167,9 @@ function DashboardPage() {
                 genre={movie.genre}
                 isWatched={movie.isWatched}
                 isFavorite={movie.isFavorite}
+                onToggleWatched={() =>
+                  updateMovie(movie.id, { isWatched: !movie.isWatched })
+                }
               />
             ))}
           </ul>

@@ -10,6 +10,7 @@ function ListItem({
   genre,
   isWatched,
   isFavorite,
+  onToggleWatched,
   onDelete,
 }) {
   return (
@@ -23,10 +24,25 @@ function ListItem({
 
       <div className="flex shrink-0 flex-wrap items-center justify-end gap-2">
         <div className="flex w-28 justify-center">
-          <StatusBadge
-            label={isWatched ? 'Assistido' : 'Não assistido'}
-            isActive={isWatched}
-          />
+          {onToggleWatched ? (
+            <button
+              type="button"
+              onClick={onToggleWatched}
+              aria-pressed={isWatched}
+              aria-label={`${isWatched ? 'Marcar como não assistido' : 'Marcar como assistido'}: ${title}`}
+              className="inline-flex min-h-11 w-full items-center justify-center rounded-full transition hover:opacity-90"
+            >
+              <StatusBadge
+                label={isWatched ? 'Assistido' : 'Não assistido'}
+                isActive={isWatched}
+              />
+            </button>
+          ) : (
+            <StatusBadge
+              label={isWatched ? 'Assistido' : 'Não assistido'}
+              isActive={isWatched}
+            />
+          )}
         </div>
 
         <div className="flex w-5 justify-center">
